@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shoeb Sayyed — AI Security Expert & Ethical Hacker</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            studio: {
+              gray: '#999D9E',
+              charcoal: '#1C1D20',
+              pill: '#33353A',
+              offwhite: '#FAFAFA',
+              hairline: '#E4E5E7',
+              muted: '#6E7175',
+            }
+          }
+        }
+      }
+    };
+  </script>
+</head>
+<body class="font-sans selection:bg-[#1C1D20] selection:text-white">
+
+  <!-- Hidden File Input for Instant Portrait Swap -->
+  <input type="file" id="photo-file-input" accept="image/*" class="hidden" onchange="handlePhotoFileSelect(event)" />
+
+  <!-- Toast Feedback Banner -->
+  <div id="toast" class="fixed top-6 right-6 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
+    <div class="bg-[#1C1D20] text-white px-4 py-2.5 rounded-full shadow-xl border border-white/15 flex items-center gap-2.5 text-xs font-medium tracking-wide">
+      <span class="w-2 h-2 rounded-full bg-white"></span>
+      <span id="toast-text">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       HERO SECTION — STUDIO-GRAY (#999D9E) MONOCHROME CANVAS
+       ========================================================= -->
+  <header
+    id="home"
+    ondragover="handleHeroDragOver(event)"
+    ondragleave="handleHeroDragLeave(event)"
+    ondrop="handleHeroDrop(event)"
+    class="relative w-full h-screen min-h-[720px] max-h-[1100px] bg-[#999D9E] text-white overflow-hidden select-none"
+  >
+    <!-- Drag-and-Drop Overlay Indicator -->
+    <div id="drop-overlay" class="hidden absolute inset-4 z-40 rounded-3xl border-2 border-dashed border-white/80 bg-[#1C1D20]/40 backdrop-blur-sm flex items-center justify-center pointer-events-none">
+      <div class="text-center px-6 py-4 rounded-2xl bg-[#1C1D20] text-white shadow-2xl">
+        <p class="text-sm font-medium">Drop your photo here to update portrait</p>
+        <p class="text-xs text-white/60 mt-1">Automatically styled in studio-gray monochrome</p>
+      </div>
+    </div>
+
+    <!-- Top Navigation Bar: Left Brand Mark + Right Concise Bio -->
+    <div class="relative z-30 w-full max-w-[1440px] mx-auto px-6 sm:px-12 pt-7 sm:pt-9 flex flex-col sm:flex-row justify-between items-start gap-4">
+      <div class="flex items-center gap-4">
+        <a href="#home" class="group inline-flex items-center gap-1.5 text-[15px] font-normal tracking-[-0.01em] text-white hover:opacity-85 transition-opacity">
+          <span class="inline-block transition-transform duration-500 group-hover:rotate-[360deg]">©</span>
+          <span>Code by Shoeb</span>
+        </a>
+
+        <!-- Subtle Trigger to Swap / Upload Local Portrait Anytime -->
+        <button
+          type="button"
+          onclick="document.getElementById('photo-file-input').click()"
+          title="Upload or swap portrait photo"
+          class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono text-white/85 hover:text-white bg-white/10 hover:bg-white/20 border border-white/15 transition-colors cursor-pointer"
+        >
+          <svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          <span>Swap Photo</span>
+        </button>
+      </div>
+
+      <!-- Top-Right 3-Line Concise Bio -->
+      <p class="max-w-[310px] text-[14.5px] leading-[1.5] font-normal text-white/95 sm:text-right">
+        Dedicated AI Security Expert &amp; Ethical Hacker, focused on network reconnaissance, offensive security labs, and AI security automation.
+      </p>
+    </div>
+
+    <!-- Center-Bottom Monochrome Portrait Layer Seamlessly Blended into #999D9E -->
+    <div class="absolute inset-0 z-10 flex items-end justify-center pointer-events-none overflow-hidden">
+      <div id="portrait-wrapper" class="relative w-[135vw] sm:w-[95vw] md:w-[78vw] lg:w-[66vw] max-w-[980px] h-[86vh] max-h-[820px] flex items-end justify-center translate-y-[3%]">
+        <img
+          id="hero-portrait"
+          src="shoeb.png"
+          alt="Shoeb Sayyed — AI Security Expert & Ethical Hacker"
+          onerror="handlePortraitFallback(this)"
+          class="w-full h-full object-cover object-top hero-portrait-img"
+        />
+        <!-- Studio-Gray Feather Vignette Masks for Seamless Background Integration -->
+        <div id="mask-left" class="absolute inset-y-0 left-0 w-[25%] bg-gradient-to-r from-[#999D9E] via-[#999D9E]/85 to-transparent"></div>
+        <div id="mask-right" class="absolute inset-y-0 right-0 w-[25%] bg-gradient-to-l from-[#999D9E] via-[#999D9E]/85 to-transparent"></div>
+        <div id="mask-top" class="absolute inset-x-0 top-0 h-[15%] bg-gradient-to-b from-[#999D9E] via-[#999D9E]/75 to-transparent"></div>
+        <div id="mask-bottom" class="absolute inset-x-0 bottom-0 h-[11%] bg-gradient-to-t from-[#999D9E] via-[#999D9E]/80 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Right-of-Portrait Role Callout (Diagonal ↘ Arrow + Stacked Role Lines) -->
+    <div class="relative z-20 md:absolute md:left-[63%] md:top-[42%] mt-6 md:mt-0 px-6 md:px-0 flex flex-col items-start">
+      <svg xmlns="http://www.w3.org/2000/svg" class="w-[22px] h-[22px] text-white mb-6 sm:mb-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 6l12 12M18 7v11H7" />
+      </svg>
+      <div class="space-y-1">
+        <p class="text-[21px] sm:text-[24px] font-normal leading-[1.28] tracking-[-0.015em] text-white">
+          AI Security Expert
+        </p>
+        <p class="text-[21px] sm:text-[24px] font-normal leading-[1.28] tracking-[-0.015em] text-white">
+          Ethical Hacker &amp; Cybersecurity
+        </p>
+      </div>
+    </div>
+
+    <!-- Foreground Giant Edge-to-Edge Marquee Overlapping Lower Torso -->
+    <div class="absolute inset-x-0 bottom-[6%] z-20 w-full overflow-hidden pointer-events-none">
+      <div class="marquee-track flex items-center whitespace-nowrap">
+        <span class="text-[clamp(5.5rem,13.5vw,13rem)] font-normal leading-[0.95] tracking-[-0.03em] text-white pr-12">
+          Shoeb Sayyed — AI Security Expert &amp; Ethical Hacker —
+        </span>
+        <span class="text-[clamp(5.5rem,13.5vw,13rem)] font-normal leading-[0.95] tracking-[-0.03em] text-white pr-12" aria-hidden="true">
+          Shoeb Sayyed — AI Security Expert &amp; Ethical Hacker —
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Bottom Pill Navigation Dock (#1C1D20) -->
+  <nav aria-label="Primary Navigation" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 max-w-[95vw]">
+    <div class="flex items-center gap-1 p-[6px] rounded-full bg-[#1C1D20]/95 backdrop-blur-md shadow-[0_12px_32px_rgba(0,0,0,0.28)] border border-white/[0.12] overflow-x-auto">
+      <a href="#home" data-nav="home" class="dock-item active px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium text-white bg-[#33353A] transition-colors whitespace-nowrap">Home</a>
+      <a href="#about" data-nav="about" class="dock-item px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap">About</a>
+      <a href="#project" data-nav="project" class="dock-item px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap">Project</a>
+      <a href="#experience" data-nav="experience" class="dock-item px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap">Experience</a>
+      <a href="#skills" data-nav="skills" class="dock-item px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap">Skills</a>
+      <a href="#contact" data-nav="contact" class="dock-item px-3.5 sm:px-4 py-1.5 rounded-full text-xs sm:text-[13px] font-medium text-white/75 hover:text-white transition-colors whitespace-nowrap">Contact</a>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       1. ABOUT & METRICS (#about) — CRISP WHITE #FFFFFF
+       ========================================================= -->
+  <section id="about" class="w-full bg-[#FFFFFF] text-[#1C1D20] py-24 sm:py-32 px-6 sm:px-12 border-b border-[#E4E5E7]">
+    <div class="max-w-[1280px] mx-auto reveal-block">
+
+      <!-- Section Label -->
+      <div class="flex items-center justify-between pb-6 mb-12 sm:mb-16 border-b border-[#E4E5E7]">
+        <span class="text-xs font-mono uppercase tracking-[0.14em] text-[#6E7175]">01 / About &amp; Profile</span>
+        <span class="text-xs font-mono text-[#6E7175]">Chhatrapati Sambhajinagar, Maharashtra, India · 431001</span>
+      </div>
+
+      <!-- Editorial 2-Column Split -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+        <div class="lg:col-span-7">
+          <h2 class="text-2xl sm:text-4xl lg:text-[42px] font-normal leading-[1.22] tracking-[-0.025em] text-[#1C1D20]">
+            Helping secure digital infrastructure through disciplined reconnaissance, ethical hacking labs, and AI-driven security automation.
+          </h2>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <p class="text-[15px] sm:text-base leading-[1.75] text-[#4A4D52]">
+            Dedicated Cybersecurity Student and self-learner with a strong foundation in computing, networking, and ethical hacking. I hold 2 ethical hacking certificates and maintain a consistent 60-day learning streak on TryHackMe. Skilled in Kali Linux and hands-on security tools for network scanning and analysis, while actively learning AI Security and automation. Known for strong problem-solving skills, clear communication, and consistent daily practice.
+          </p>
+
+          <!-- Personal Details Badge Row -->
+          <div class="pt-4 border-t border-[#E4E5E7] flex flex-wrap gap-2.5">
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-[#FAFAFA] border border-[#E4E5E7] text-[#1C1D20]">
+              Chhatrapati Sambhajinagar, Maharashtra, India — 431001
+            </span>
+            <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-mono bg-[#FAFAFA] border border-[#E4E5E7] text-[#1C1D20]">
+              Age: 19
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4-Column Hairline-Divided Metric Strip -->
+      <div class="mt-20 sm:mt-24 grid grid-cols-2 lg:grid-cols-4 border-t border-l border-[#E4E5E7]">
+        <div class="p-6 sm:p-9 border-r border-b border-[#E4E5E7]">
+          <p class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#1C1D20]">60+ Days</p>
+          <p class="text-xs sm:text-sm text-[#6E7175] mt-2.5">Consistent TryHackMe Streak</p>
+        </div>
+        <div class="p-6 sm:p-9 border-r border-b border-[#E4E5E7]">
+          <p class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#1C1D20]">02</p>
+          <p class="text-xs sm:text-sm text-[#6E7175] mt-2.5">Ethical Hacking &amp; Cyber Certificates</p>
+        </div>
+        <div class="p-6 sm:p-9 border-r border-b border-[#E4E5E7]">
+          <p class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#1C1D20]">19</p>
+          <p class="text-xs sm:text-sm text-[#6E7175] mt-2.5">Years Old · Chhatrapati Sambhajinagar</p>
+        </div>
+        <div class="p-6 sm:p-9 border-r border-b border-[#E4E5E7]">
+          <p class="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-[#1C1D20]">100%</p>
+          <p class="text-xs sm:text-sm text-[#6E7175] mt-2.5">Hands-On Kali &amp; Recon Focus</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. FEATURED PROJECT (#project) — OFF-WHITE #FAFAFA
+       ========================================================= -->
+  <section id="project" class="w-full bg-[#FAFAFA] text-[#1C1D20] py-24 sm:py-32 px-6 sm:px-12 border-b border-[#E4E5E7]">
+    <div class="max-w-[1280px] mx-auto reveal-block">
+
+      <!-- Section Header -->
+      <div class="flex items-center justify-between pb-6 mb-12 sm:mb-16 border-b border-[#E4E5E7]">
+        <span class="text-xs font-mono uppercase tracking-[0.14em] text-[#6E7175]">01 / FEATURED PROJECT</span>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[11px] font-mono uppercase tracking-wider bg-[#1C1D20] text-white">
+          <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+          IN PROGRESS
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+
+        <!-- Left Project Details & Interactive Controls -->
+        <div class="lg:col-span-5 space-y-6">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#1C1D20]">Python</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#1C1D20]">Nmap</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#1C1D20]">Kali Linux</span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#1C1D20]">JSON / MD Reporting</span>
+          </div>
+
+          <h3 class="text-2xl sm:text-4xl font-medium tracking-[-0.025em] text-[#1C1D20] leading-tight">
+            Automated Network Scanning Tool
+          </h3>
+
+          <ul class="space-y-4 text-[15px] leading-[1.7] text-[#4A4D52]">
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-[#1C1D20] mt-1">01.</span>
+              <span>Developing an automated network scanning and reconnaissance tool using Python and Nmap to streamline host discovery, port scanning, and service enumeration.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="font-mono text-xs text-[#1C1D20] mt-1">02.</span>
+              <span>Automating scan execution and structured reporting to speed up vulnerability identification across target networks.</span>
+            </li>
+          </ul>
+
+          <!-- Target Selector & Scan Mode Controls -->
+          <div class="p-5 rounded-2xl bg-white border border-[#E4E5E7] space-y-4">
+            <div>
+              <label for="target-select" class="block text-[11px] font-mono uppercase tracking-wider text-[#6E7175] mb-1.5">Target Scope</label>
+              <select
+                id="target-select"
+                onchange="updateCommandPreview()"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-[#FAFAFA] border border-[#E4E5E7] text-xs sm:text-sm font-mono text-[#1C1D20] focus:outline-none focus:border-[#1C1D20]"
+              >
+                <option value="10.10.42.18">10.10.42.18 (TryHackMe Lab)</option>
+                <option value="192.168.1.0/24">192.168.1.0/24 (Local Subnet)</option>
+                <option value="scanme.nmap.org">scanme.nmap.org</option>
+              </select>
+            </div>
+
+            <div>
+              <span class="block text-[11px] font-mono uppercase tracking-wider text-[#6E7175] mb-1.5">Scan Mode</span>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                <button
+                  type="button"
+                  data-mode="-sV"
+                  onclick="selectScanMode(this)"
+                  class="mode-btn active px-3 py-2 rounded-xl text-xs font-mono bg-[#1C1D20] text-white border border-[#1C1D20] transition-colors cursor-pointer"
+                >
+                  Quick Recon -sV
+                </button>
+                <button
+                  type="button"
+                  data-mode="-p-"
+                  onclick="selectScanMode(this)"
+                  class="mode-btn px-3 py-2 rounded-xl text-xs font-mono bg-[#FAFAFA] text-[#1C1D20] border border-[#E4E5E7] hover:border-[#1C1D20] transition-colors cursor-pointer"
+                >
+                  Full Port Audit -p-
+                </button>
+                <button
+                  type="button"
+                  data-mode="--script=vuln"
+                  onclick="selectScanMode(this)"
+                  class="mode-btn px-3 py-2 rounded-xl text-xs font-mono bg-[#FAFAFA] text-[#1C1D20] border border-[#E4E5E7] hover:border-[#1C1D20] transition-colors cursor-pointer"
+                >
+                  Vuln Script
+                </button>
+              </div>
+            </div>
+
+            <div class="pt-1 flex items-center gap-3">
+              <button
+                id="run-recon-btn"
+                type="button"
+                onclick="runReconDemo()"
+                class="editorial-pill inline-flex items-center gap-2.5 px-5 py-3 rounded-full bg-[#1C1D20] text-white text-xs sm:text-sm font-medium hover:bg-[#33353A] cursor-pointer"
+              >
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span id="run-recon-label">Run Recon Scan</span>
+              </button>
+              <button
+                type="button"
+                onclick="clearReconConsole()"
+                class="px-4 py-2.5 rounded-full text-xs font-mono text-[#6E7175] hover:text-[#1C1D20] transition-colors cursor-pointer"
+              >
+                Clear
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive Monochrome Terminal Card (#1C1D20) -->
+        <div class="lg:col-span-7">
+          <div class="rounded-2xl bg-[#1C1D20] text-white overflow-hidden shadow-[0_20px_50px_rgba(28,29,32,0.12)] border border-white/15">
+            <div class="px-5 py-3.5 bg-[#141518] border-b border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-white/30"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-white/10"></span>
+                <span id="terminal-title" class="ml-2 text-xs font-mono text-white/60">shoeb@kali:~/auto-recon — target: 10.10.42.18</span>
+              </div>
+              <span class="text-[11px] font-mono text-white/45">python3 + nmap</span>
+            </div>
+
+            <div id="recon-console" class="p-6 font-mono text-xs sm:text-[13px] leading-[1.7] text-white/85 h-[390px] overflow-y-auto space-y-1.5">
+              <div class="text-white/45"># Automated Network Scanning &amp; Reconnaissance Tool (Python + Nmap)</div>
+              <div><span class="text-white font-medium">shoeb@kali</span>:<span class="text-white/60">~/auto-recon</span>$ python3 scanner.py -t 10.10.42.18 -sV --report json,md</div>
+              <div class="text-white/55">[*] Ready. Select a target &amp; scan mode, then click <span class="text-white underline">"Run Recon Scan"</span> to stream live reconnaissance &amp; structured reporting.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. HANDS-ON EXPERIENCE & CREDENTIALS (#experience) — #FFFFFF
+       ========================================================= -->
+  <section id="experience" class="w-full bg-[#FFFFFF] text-[#1C1D20] py-24 sm:py-32 px-6 sm:px-12 border-b border-[#E4E5E7]">
+    <div class="max-w-[1280px] mx-auto space-y-24 reveal-block">
+
+      <!-- Professional Experience -->
+      <div>
+        <div class="flex items-center justify-between pb-6 mb-10 border-b border-[#E4E5E7]">
+          <span class="text-xs font-mono uppercase tracking-[0.14em] text-[#6E7175]">02 / Professional Experience</span>
+          <span class="text-xs font-mono text-[#6E7175]">Hands-On Labs &amp; Self-Study</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+          <div class="lg:col-span-5 space-y-2.5">
+            <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-[#FAFAFA] border border-[#E4E5E7] text-[#1C1D20]">
+              60-Day Learning Streak
+            </span>
+            <h3 class="text-xl sm:text-2xl font-medium tracking-[-0.015em] text-[#1C1D20] pt-1">
+              Cybersecurity Student — TryHackMe (Hands-On Labs &amp; Self-Study)
+            </h3>
+            <p class="text-sm text-[#6E7175]">
+              Chhatrapati Sambhajinagar, Maharashtra, India
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 divide-y divide-[#E4E5E7] border-t border-b border-[#E4E5E7]">
+            <div class="py-4 flex items-start gap-3.5 text-[15px] leading-[1.7] text-[#3A3D42]">
+              <span class="font-mono text-xs text-[#6E7175] mt-1">01</span>
+              <span>Completed hands-on labs to strengthen Linux, networking, and web application security fundamentals.</span>
+            </div>
+            <div class="py-4 flex items-start gap-3.5 text-[15px] leading-[1.7] text-[#3A3D42]">
+              <span class="font-mono text-xs text-[#6E7175] mt-1">02</span>
+              <span>Practiced enumeration with Nmap and manual reconnaissance to identify exposed services and vulnerabilities.</span>
+            </div>
+            <div class="py-4 flex items-start gap-3.5 text-[15px] leading-[1.7] text-[#3A3D42]">
+              <span class="font-mono text-xs text-[#6E7175] mt-1">03</span>
+              <span>Applied Burp Suite to intercept requests and test common web attack vectors.</span>
+            </div>
+            <div class="py-4 flex items-start gap-3.5 text-[15px] leading-[1.7] text-[#3A3D42]">
+              <span class="font-mono text-xs text-[#6E7175] mt-1">04</span>
+              <span>Investigated privilege escalation techniques across Windows and Linux challenge environments.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Certifications (2-Column Minimalist Cards with 1px #E4E5E7 Borders) -->
+      <div>
+        <div class="flex items-center justify-between pb-6 mb-10 border-b border-[#E4E5E7]">
+          <span class="text-xs font-mono uppercase tracking-[0.14em] text-[#6E7175]">03 / Education &amp; Certifications</span>
+          <span class="text-xs font-mono text-[#6E7175]">Verified Learning Path</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Card 1 -->
+          <div class="p-7 sm:p-9 rounded-2xl bg-[#FFFFFF] border border-[#E4E5E7] hover:border-[#1C1D20] transition-colors flex flex-col justify-between gap-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-[#1C1D20] text-white mb-5">
+                Expected November 2026
+              </span>
+              <h4 class="text-lg sm:text-xl font-medium text-[#1C1D20] leading-snug">
+                Ethical Hacking Certificate in Ethical Hacking And Networking Fundamentals
+              </h4>
+            </div>
+            <div class="pt-4 border-t border-[#E4E5E7] flex items-center justify-between text-xs font-mono text-[#6E7175]">
+              <span>TryHackMe, India</span>
+              <span>Offensive &amp; Networking</span>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="p-7 sm:p-9 rounded-2xl bg-[#FFFFFF] border border-[#E4E5E7] hover:border-[#1C1D20] transition-colors flex flex-col justify-between gap-6">
+            <div>
+              <span class="inline-block px-3 py-1 rounded-full text-xs font-mono bg-[#FAFAFA] border border-[#E4E5E7] text-[#1C1D20] mb-5">
+                Expected October 2026
+              </span>
+              <h4 class="text-lg sm:text-xl font-medium text-[#1C1D20] leading-snug">
+                Pre Security Certificate in Cyber Security
+              </h4>
+            </div>
+            <div class="pt-4 border-t border-[#E4E5E7] flex items-center justify-between text-xs font-mono text-[#6E7175]">
+              <span>TryHackMe, India</span>
+              <span>Security Foundations</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. TECHNICAL CAPABILITIES (#skills) — #FAFAFA
+       ========================================================= -->
+  <section id="skills" class="w-full bg-[#FAFAFA] text-[#1C1D20] py-24 sm:py-32 px-6 sm:px-12 border-b border-[#E4E5E7]">
+    <div class="max-w-[1280px] mx-auto reveal-block">
+
+      <!-- Header + Filter Pills -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 mb-10 border-b border-[#E4E5E7]">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-[0.14em] text-[#6E7175]">04 / Technical Capabilities</span>
+          <h3 class="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-[#1C1D20] mt-2">
+            Core Skills &amp; Security Disciplines
+          </h3>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter skills">
+          <button type="button" onclick="filterCapabilities('all', this)" class="cap-btn active px-4 py-2 rounded-full text-xs font-medium bg-[#1C1D20] text-white transition-colors cursor-pointer">
+            All (13)
+          </button>
+          <button type="button" onclick="filterCapabilities('offensive', this)" class="cap-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#E4E5E7] text-[#1C1D20] hover:border-[#1C1D20] transition-colors cursor-pointer">
+            Offensive Security
+          </button>
+          <button type="button" onclick="filterCapabilities('ai', this)" class="cap-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#E4E5E7] text-[#1C1D20] hover:border-[#1C1D20] transition-colors cursor-pointer">
+            AI &amp; Automation
+          </button>
+          <button type="button" onclick="filterCapabilities('core', this)" class="cap-btn px-4 py-2 rounded-full text-xs font-medium bg-white border border-[#E4E5E7] text-[#1C1D20] hover:border-[#1C1D20] transition-colors cursor-pointer">
+            Core Strengths
+          </button>
+        </div>
+      </div>
+
+      <!-- Architectural Pill / Row Index of All 13 Exact Skills -->
+      <div id="capabilities-list" class="divide-y divide-[#E4E5E7] border-b border-[#E4E5E7]">
+        <div data-group="offensive" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">01</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Ethical Hacker</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Offensive Security</span>
+        </div>
+
+        <div data-group="ai" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">02</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">AI Automation</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">AI &amp; Automation</span>
+        </div>
+
+        <div data-group="offensive" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">03</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Networking Fundamentals</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Offensive Security</span>
+        </div>
+
+        <div data-group="offensive" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">04</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Malware Analysis</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Offensive Security</span>
+        </div>
+
+        <div data-group="core" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">05</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Problem-Solving</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Core Strengths</span>
+        </div>
+
+        <div data-group="core" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">06</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Attention to Detail</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Core Strengths</span>
+        </div>
+
+        <div data-group="core" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">07</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Communication &amp; Report Writing</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Core Strengths</span>
+        </div>
+
+        <div data-group="ai" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">08</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">AI Security Expert</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">AI &amp; Automation</span>
+        </div>
+
+        <div data-group="offensive" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">09</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Network Reconnaissance</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Offensive Security</span>
+        </div>
+
+        <div data-group="offensive" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">10</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Kali Linux &amp; Command Line</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Offensive Security</span>
+        </div>
+
+        <div data-group="ai" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">11</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Python Scripting</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">AI &amp; Automation</span>
+        </div>
+
+        <div data-group="core" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">12</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Analytical &amp; Critical Thinking</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Core Strengths</span>
+        </div>
+
+        <div data-group="core" class="cap-row py-5 px-3 -mx-3 flex items-center justify-between hover:bg-white rounded-lg transition-colors">
+          <div class="flex items-center gap-4">
+            <span class="font-mono text-xs text-[#6E7175] w-6">13</span>
+            <span class="text-base sm:text-lg font-medium text-[#1C1D20]">Self-Learning &amp; Adaptability</span>
+          </div>
+          <span class="px-3 py-1 rounded-full text-xs font-mono bg-white border border-[#E4E5E7] text-[#6E7175]">Core Strengths</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- =========================================================
+       5. CONTACT FOOTER (#contact) — DEEP CHARCOAL #1C1D20
+       ========================================================= -->
+  <footer id="contact" class="w-full bg-[#1C1D20] text-white pt-24 sm:pt-32 pb-28 px-6 sm:px-12">
+    <div class="max-w-[1280px] mx-auto reveal-block">
+
+      <!-- Large Editorial Headline + Circular Monochrome Portrait Avatar (72px) -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-8 pb-12 sm:pb-16 border-b border-white/15">
+        <div class="flex items-center gap-5 sm:gap-6">
+          <div class="w-[72px] h-[72px] rounded-full overflow-hidden bg-[#999D9E] border border-white/25 shrink-0">
+            <img
+              id="footer-avatar"
+              src="shoeb.png"
+              alt="Shoeb Sayyed"
+              onerror="handleAvatarFallback(this)"
+              class="w-full h-full object-cover object-[50%_20%] scale-[1.85] grayscale contrast-110"
+            />
+          </div>
+          <h2 class="text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.03em] leading-[1.08]">
+            Let’s work together
+          </h2>
+        </div>
+
+        <a
+          href="mailto:shoebsayyed1511@gmail.com"
+          class="editorial-pill self-start sm:self-center w-32 h-32 sm:w-36 sm:h-36 rounded-full bg-[#999D9E] hover:bg-white text-[#1C1D20] flex items-center justify-center text-sm font-medium text-center px-4 shadow-xl"
+        >
+          Get in touch
+        </a>
+      </div>
+
+      <!-- Actionable Pill Buttons with One-Click Copy + External Profile Links -->
+      <div class="py-12 flex flex-wrap items-center gap-4">
+        <div class="editorial-pill inline-flex items-center rounded-full border border-white/20 hover:border-white/50 transition-colors overflow-hidden">
+          <a href="mailto:shoebsayyed1511@gmail.com" class="px-6 py-3.5 text-sm sm:text-base text-white hover:bg-white/5 transition-colors">
+            shoebsayyed1511@gmail.com
+          </a>
+          <button
+            type="button"
+            onclick="copyValue('shoebsayyed1511@gmail.com', 'Email copied to clipboard')"
+            class="px-4 py-3.5 text-xs font-mono text-white/65 hover:text-white border-l border-white/15 hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            Copy Email
+          </button>
+        </div>
+
+        <div class="editorial-pill inline-flex items-center rounded-full border border-white/20 hover:border-white/50 transition-colors overflow-hidden">
+          <a href="tel:+919503377272" class="px-6 py-3.5 text-sm sm:text-base text-white hover:bg-white/5 transition-colors">
+            +91 9503377272
+          </a>
+          <button
+            type="button"
+            onclick="copyValue('+91 9503377272', 'Phone number copied to clipboard')"
+            class="px-4 py-3.5 text-xs font-mono text-white/65 hover:text-white border-l border-white/15 hover:bg-white/10 transition-colors cursor-pointer"
+          >
+            Copy Phone
+          </button>
+        </div>
+
+        <a
+          href="https://www.linkedin.com/in/shoeb-sayyed-78585b369"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="editorial-pill px-6 py-3.5 rounded-full border border-white/20 hover:border-white hover:bg-white hover:text-[#1C1D20] text-sm sm:text-base text-white transition-colors"
+        >
+          LinkedIn ↗
+        </a>
+
+        <a
+          href="https://tryhackme.com/p/SHOEB07"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="editorial-pill px-6 py-3.5 rounded-full border border-white/20 hover:border-white hover:bg-white hover:text-[#1C1D20] text-sm sm:text-base text-white transition-colors"
+        >
+          TryHackMe (@SHOEB07) ↗
+        </a>
+      </div>
+
+      <!-- Footer Bottom Metadata Bar -->
+      <div class="pt-10 border-t border-white/15 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 text-xs text-white/75">
+        <p class="font-mono">Chhatrapati Sambhajinagar, India · 431001</p>
+        <p id="ist-clock" class="font-mono text-white/90">Asia/Kolkata (IST)</p>
+        <p class="font-mono text-white/60">© 2026 Shoeb Sayyed</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
